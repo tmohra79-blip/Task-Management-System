@@ -1,16 +1,12 @@
 const mongoose = require("mongoose")
-const { type } = require("node:os")
-mongoose.connect("mongodb://127.0.0.1:27017/TaskManager")
-.then(()=>{console.log("connect DB")})
-.catch((err)=>console.log(err))
 
 const taskschema=new mongoose.Schema(
     {
         id:{type:mongoose.Schema.Types.ObjectId},
         category:{type:String},
-        title:{type:String,required:[true,"Task must have a title"]},
-        description:{type:String ,required:[true,"You must define your task"]},
-        status:{type:String,required:[true,"Define the state of your task"]},
+        title:{type:String,required:[true,"Task must have a title"],minlength:[4,"title must be of st least 4 characters"]},
+        description:{type:String ,required:[true,"You must define your task"],maxlength:[50,"You exceeded description limit"]},
+        status:{type: String, enum: ["done", "in progress"], required:[true,"Define the state of your task"]},
         startingdate:{type:Date,default:Date.now},
         deadline:{type:Date},
         attachement:{type:String},

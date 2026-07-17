@@ -1,11 +1,11 @@
 const Task=require("../models/task.model")
 
-const createtask = async (req,re,next)=>{
+const createtask = async (req,res,next)=>{
     try{
         const {category,title,description,status,deadline,attachement,userid}=req.body
         const newtask = new Task({category,title,description,status,deadline,attachement,userid})
         await newtask.save()
-        res.status(201).json("Task created",newtask)
+        res.status(201).json({msg:"Task created",newtask})
 
     }
     catch(err){
@@ -45,7 +45,7 @@ const updatetask = async (req,res,next)=>{
             {category,title,description,status,deadline,attachement,userid},
             {new:true}
         )
-        res.status(200).json("Task updated successfuly",Task.findById(taskid))
+        res.status(200).json({msg:"Task updated successfuly",updated})
 
     }
     catch(err){
@@ -56,12 +56,12 @@ const updatetask = async (req,res,next)=>{
 const updatepart = async (req,res,next)=>{
     try{
         const taskid=req.params.id
-        const mytask=Task.findById(taskid)
+        const mytask=await Task.findById(taskid)
         for(let key in req.body){
             mytask[key]=req.body[key]
         }
         await mytask.save()
-        res.status(200).json("task updated successfuly",mytask)
+        res.status(200).json({msg:"task updated successfuly",mytask})
 
     }
     catch(err){
@@ -74,7 +74,7 @@ const deletetask = async (req,res,next)=>{
     try{
     const taskid=req.params.id
     await Task.findByIdAndDelete(taskid)
-    res.status(200).json("Task deleted successfully ")
+    res.status(200).json({msg:"Task deleted successfully "})
     }
     catch(err){
         next(err)
@@ -87,7 +87,7 @@ const gettasksbystatus = async (req,res,next)=>{
         const {title,status}=req.query
         const filter ={}
         if(title) filter.title=title
-        if(status) filter.status
+        if(status) filter.status=status
         const task= await Task.find(filter)
         res.status(200).json(task)
 
