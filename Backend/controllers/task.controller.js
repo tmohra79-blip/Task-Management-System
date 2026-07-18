@@ -85,12 +85,13 @@ const deletetask = async (req,res,next)=>{
 
 }
 const uploadAttachment = async(req,res,next)=>{
+    const taskid = req.params.id
     try{
         const tasking = req.params.id
         if(!req.file){
             return res.status(400).json({msg:"No file uploaded"})
         }
-        const filePath = req.file.filePath
+        const filePath = req.file.path
         const updatedTask = await Task.findByIdAndUpdate(
             taskid,
             {attachement:filePath},

@@ -20,6 +20,6 @@ server.use("/users",userroute)
 
 server.use('/uploads',express.static('uploads'))
 
-server.listen(5000,"127.0.0.1",()=>{
+server.listen(3000,"127.0.0.1",()=>{
     console.log("server listen")
 })
