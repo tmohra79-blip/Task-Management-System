@@ -14,15 +14,18 @@ const createtask = async (req,res,next)=>{
     }
 }
 
-const getalltasksofuser = async(req,res,next)=>{
+const findtasks = async (req,res,next)=>{
     try{
-        const tasks= await Task.find().populate("userid")
-        res.status(200).json(tasks)
+        const {title,status}=req.query
+        const filter ={}
+        if(title) filter.title=title
+        if(status) filter.status=status
+        const task= await Task.find(filter).populate("userid")
+        res.status(200).json(task)
 
     }
     catch(err){
         next(err)
-
     }
 }
 
@@ -82,18 +85,5 @@ const deletetask = async (req,res,next)=>{
 
 }
 
-const gettasksbystatus = async (req,res,next)=>{
-    try{
-        const {title,status}=req.query
-        const filter ={}
-        if(title) filter.title=title
-        if(status) filter.status=status
-        const task= await Task.find(filter)
-        res.status(200).json(task)
 
-    }
-    catch(err){
-        next(err)
-    }
-}
-module.exports={createtask,getalltasksofuser,gettaskbyid,gettasksbystatus,updatepart,updatetask,deletetask}
+module.exports={createtask,findtasks,gettaskbyid,updatepart,updatetask,deletetask}

@@ -5,9 +5,19 @@ const mongoose=require("mongoose")
 mongoose.connect("mongodb://127.0.0.1:27017/TaskManager")
 .then(()=>{console.log("connect DB")})
 .catch((err)=>console.log(err))
+
+const {errhandler}=require("../middlewares/err.handler.middleware")
+
 server.use(express.json())
+
 const taskroute=require("./routes/task.route")
+
+const userroute=require("./routes/user.route")
+
 server.use("/tasks",taskroute)
+
+server.use("/users",userroute)
+
 server.listen(5000,"127.0.0.1",()=>{
     console.log("server listen")
 })
