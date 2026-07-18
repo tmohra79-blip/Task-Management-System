@@ -18,7 +18,7 @@ const findtasks = async (req,res,next)=>{
     try{
         const {title,status}=req.query
         const filter ={}
-        if(title) filter.title=title
+        if(title) filter.title={$regex:title,$options:'i'}
         if(status) filter.status=status
         const task= await Task.find(filter).populate("userid")
         res.status(200).json(task)
@@ -84,6 +84,26 @@ const deletetask = async (req,res,next)=>{
     }
 
 }
+const uploadAttachment = async(req,res,next)=>{
+    try{
+        const tasking = req.params.id
+        if(!req.file){
+            return res.status(400).json({msg:"No file uploaded"})
+        }
+        const filePath = req.file.filePath
+        const updatedTask = await Task.findByIdAndUpdate(
+            taskid,
+            {attachement:filePath},
+            {new:true}
+        )
+        if (!updatedTask){
+            return res.status(404).json({msg:"Task not found"})
+        }
+        res.status(200).json({msg:"Attachment uploaded successfully",task:updatedTask})
+    }catch(err){
+        next(err)
+    }
+}
 
 
-module.exports={createtask,findtasks,gettaskbyid,updatepart,updatetask,deletetask}
+module.exports={createtask,findtasks,gettaskbyid,updatepart,updatetask,deletetask,uploadAttachment}
