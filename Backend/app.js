@@ -10,9 +10,11 @@ mongoose
   .then(() => console.log("Connected to MongoDB successfully"))
   .catch((err) => console.log("DB Connection Error:", err));
 
+
 server.use(cors()); 
 server.use(express.json());
 server.use("/uploads", express.static(path.join(__dirname, "uploads")))
+
 
 const authRoute = require("./routes/auth.route");
 const userRoute = require("./routes/user.route");

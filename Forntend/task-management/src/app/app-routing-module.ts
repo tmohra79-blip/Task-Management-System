@@ -4,6 +4,7 @@ import {Login} from './login/login';
 import {Register} from './register/register';
 import { DashboardHeader } from './dashboard-header/dashboard-header';
 import { authGuard } from './auth-guard';
+import { Calendar } from './calendar/calendar';
 const routes: Routes = [
 
     {
@@ -13,7 +14,7 @@ const routes: Routes = [
   },
  
   {
-    path:'login',
+    path:'',
     component:Login
   },
   {
@@ -24,6 +25,10 @@ const routes: Routes = [
     path:'dashboard',
     component:DashboardHeader,
     canActivate:[authGuard]
+   },
+   {
+    path:'calendar',
+    component:Calendar
   }
 ];
 

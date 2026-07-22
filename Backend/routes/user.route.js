@@ -9,4 +9,6 @@ router.put("/updateall/:id", usercontroller.fullyupdateuser)
 router.patch("/updatepart/:id", usercontroller.partiallyupdateuser)
 router.delete("/deleteuser/:id", usercontroller.deleteuser)
 
+
 module.exports = router;
+

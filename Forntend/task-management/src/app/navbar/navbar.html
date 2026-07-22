@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg sidebar px-3 ">
+
+  <div class="container-fluid">
+
+    <button
+      class="btn text-white fs-3 me-3"
+      (click)="toggleSidebar()">
+
+      <i class="bi bi-list"></i>
+
+    </button>
+
+
+    <a class="navbar-brand text-white fw-bold" href="#">
+      <i class="bi bi-check2-square me-2"></i>
+      Task Manager
+    </a>
+
+    <div class="ms-auto">
+
+      <div class="avatar">
+        {{initials}}
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<app-sidebar *ngIf="sidebarOpen"></app-sidebar>
