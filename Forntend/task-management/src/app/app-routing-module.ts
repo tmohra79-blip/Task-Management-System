@@ -14,7 +14,7 @@ const routes: Routes = [
   },
  
   {
-    path:'',
+    path:'login',
     component:Login
   },
   {
