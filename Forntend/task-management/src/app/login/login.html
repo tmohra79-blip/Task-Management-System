@@ -1,43 +1,76 @@
 <div class="login-container">
-
   <div class="login-card">
 
     <form [formGroup]="loginForm">
-
-      <h3>Login</h3>
-
-      <input 
-      type="email" 
-      placeholder="Email"
-      formControlName="email">
-      <div class="error"
-       *ngIf="loginForm.get('email')?.hasError('required')
-        && loginForm.get('email')?.touched">
-        Email is required
-        </div>
-
-        <div class="error"
-        *ngIf="loginForm.get('email')?.hasError('email')
-        && loginForm.get('email')?.touched">
-        Enter a valid email
-        </div>
       
+      
+      <h3>{{ isLogin ? 'Login' : 'Register' }}</h3>
 
-      <input 
-      type="password" 
-      placeholder="Password"
-      formControlName="password">
-      <div class="error" *ngIf="loginForm.get('password')?.invalid
-      && loginForm.get('password')?.touched">
-      password is required
+      <div
+  class="alert alert-success"
+  *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+     
+<div
+  class="alert alert-danger"
+  *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+      <div *ngIf="!isLogin">
+        <input 
+          type="text" 
+          placeholder="Name" 
+          formControlName="name">
+        <div class="error" *ngIf="loginForm.get('name')?.hasError('required') && loginForm.get('name')?.touched">
+          Name is required
+        </div>
       </div>
 
-      <button type="button" (click)="login()">
-        Login
+
+      <input 
+        type="email" 
+        placeholder="Email" 
+        formControlName="email">
+      <div class="error" *ngIf="loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched">
+        Email is required
+      </div>
+      <div class="error" *ngIf="loginForm.get('email')?.hasError('email') && loginForm.get('email')?.touched">
+        Enter a valid email
+      </div>
+
+     
+      <input 
+        type="password" 
+        placeholder="Password" 
+        formControlName="password">
+      <div class="error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        Password is required
+      </div>
+
+
+      <button type="button" (click)="isLogin ? login() : register()">
+        {{ isLogin ? 'Login' : 'Register' }}
       </button>
+
+      
+      <div class="text-center mt-3">
+        <ng-container *ngIf="isLogin; else registerModeText">
+          <span>Don't have an account?</span>
+          <a href="javascript:void(0)" class="ms-2 text-decoration-none" (click)="switchMode()">
+            Register
+          </a>
+        </ng-container>
+
+        <ng-template #registerModeText>
+          <span>Already have an account?</span>
+          <a href="javascript:void(0)" class="ms-2 text-decoration-none" (click)="switchMode()">
+            Login
+          </a>
+        </ng-template>
+      </div>
 
     </form>
 
   </div>
-
 </div>
