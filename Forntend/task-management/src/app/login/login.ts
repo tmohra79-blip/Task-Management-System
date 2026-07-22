@@ -97,24 +97,9 @@ export class Login {
           }, 2000);
         }
       });
-    .subscribe({
-      next:(res:any)=>{
-        console.log("SUCCESS",res)
-        localStorage.setItem(
-          'token',
-          res.token
-        )
-        localStorage.setItem('userId', res.userId)
-        console.log("Token in storage:", localStorage.getItem('token'));
-        // this.router.navigate(['/dashboard'])
 
-      },
-      error:(err)=>{
-    console.log(err.error.msg)
 
-  }
-
-    })
+    
     console.log(this.loginForm.valid)
   }
 
@@ -131,4 +116,4 @@ export class Login {
 
     nameControl?.updateValueAndValidity();
   }
-}
+} 
