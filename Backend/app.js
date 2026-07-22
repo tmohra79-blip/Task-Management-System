@@ -1,25 +1,31 @@
-const express=require("express")
-const server=express()
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors")
+const path = require("path");
 
-const mongoose=require("mongoose")
-mongoose.connect("mongodb://127.0.0.1:27017/TaskManager")
-.then(()=>{console.log("connect DB")})
-.catch((err)=>console.log(err))
+const server = express();
 
-const {errhandler}=require("../middlewares/err.handler.middleware")
+mongoose
+  .connect("mongodb://127.0.0.1:27017/TaskManager")
+  .then(() => console.log("Connected to MongoDB successfully"))
+  .catch((err) => console.log("DB Connection Error:", err));
 
-server.use(express.json())
+server.use(cors()); 
+server.use(express.json());
+server.use("/uploads", express.static(path.join(__dirname, "uploads")))
 
-const taskroute=require("./routes/task.route")
+const authRoute = require("./routes/auth.route");
+const userRoute = require("./routes/user.route");
+const taskRoute = require("./routes/task.route");
 
-const userroute=require("./routes/user.route")
+server.use("/auth", authRoute);
+server.use("/users", userRoute); 
+server.use("/tasks", taskRoute); 
 
-server.use("/tasks",taskroute)
+const { errhandler } = require("./middlewares/err.handler.middleware");
+server.use(errhandler);
 
-server.use("/users",userroute)
-
-server.use('/uploads',express.static('uploads'))
-
-server.listen(3000,"127.0.0.1",()=>{
-    console.log("server listen")
-})
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Server running on http://127.0.0.1:${PORT}`);
+});
