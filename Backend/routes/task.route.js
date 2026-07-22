@@ -1,7 +1,10 @@
 const express = require("express")
 const router = express.Router()
 const taskcontroller= require("../controllers/task.controller")
-const upload = require("../../middlewares/upload.middleware")
+const upload = require("../middlewares/upload.middleware")
+const { verifyjwt } = require("../middlewares/verifytoken.middleware")
+
+router.use(verifyjwt);
 
 router.post("/addtask",taskcontroller.createtask)
 router.get("/find",taskcontroller.findtasks)
