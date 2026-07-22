@@ -1,10 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {Login} from './login/login';
+import { Calendar } from './calendar/calendar';
 const routes: Routes = [
   {
-    path:'login',
+    path:'',
     component:Login
+  },
+  {
+    path:'calendar',
+    component:Calendar
   }
 ];
 

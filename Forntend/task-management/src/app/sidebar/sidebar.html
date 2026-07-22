@@ -1,0 +1,58 @@
+<div class="d-flex">
+
+  <div class="sidebar text-white p-3 vh-100" style="width: 250px;">
+
+
+    <div class="mb-4">
+      <div class="d-flex align-items-center">
+      <div class="avatar me-2">
+        {{initials}}
+      </div>
+      <h6 class="mt-3 fs-7">{{user?.name}}</h6>
+      <br>
+      <br>
+      </div>
+
+      <p class=" small text-white-50 ms-1 mt-0 fs-7">{{user?.email}}</p>
+
+    </div>
+
+    <hr>
+
+
+    <div class="d-grid gap-2">
+
+      <a routerLink="#" class="btn btn-outline-light text-start">
+        Dashboard
+        <i class="bi bi-house-door"></i>
+      </a>
+
+
+      <a routerLink="calendar" class="btn btn-outline-light text-start">
+        Calendar
+        <i class="bi bi-calendar3"></i>
+      </a>
+
+      <a routerLink="#" class="btn btn-outline-light text-start">
+        My Tasks
+        <i class="bi bi-list-task"></i>
+      </a>
+
+
+      <a routerLink="#" class="btn btn-outline-light text-start">
+        Add Task
+        <i class="bi bi-plus me-2"></i>
+      </a>
+
+    </div>
+
+    <div class="mt-5 ms-0">
+      <button class="btn text-white-50 w-100">
+        Logout
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+    </div>
+
+  </div>
+
+</div>
