@@ -14,10 +14,9 @@ const upload = multer({
     storage: storage,
     limits:{fileSize:5 * 1024 * 1024},
     fileFilter:(req,file,cb)=>{
-        const allowedTypes = /jpeg|jpg|png|pdf/;
-        const extName = allowedTypes.test(path.extname(file.originalname).toLocaleLowerCase())
-        const mimeType = allowedTypes.test(file.mimetype)
-        if(extName && mimeType){
+        const extName = path.extname(file.originalname).toLowerCase()
+        const mimeType = ['.png', '.jpg', '.jpeg', '.pdf']
+        if(mimeType.includes(extName)){
             return cb (null, true)
         }
         cb(new Error("Sorry, only uploading images or PDF files!"))

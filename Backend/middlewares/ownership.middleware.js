@@ -1,13 +1,16 @@
-const Task = require("../models/task.models")
-
-const checkowner = async(req,res,next)=>{
-    const task = await Task.findById(req.params.id)
-    if(!task){
-        return res.status(404).json("Task not found")
+const Task = require("../models/task.model");
+const checkowner = async (req,res,next) => {
+    try {
+        const task = await Task.findById(req.params.id);
+        if (!task) {
+            return res.status(404).json({ msg: "Task not found" });
+        }
+        if (task.userid.toString() !== req.user.id) {
+            return res.status(403).json({ msg: "You are not the owner of this task" });
+        }
+        next();
+    } catch (err) {
+        next(err);
     }
-    if(task.userid.toString() !== req.user.id){
-        return res.status(403).json("You are not the owner")
-    }
-    next()
-}
-module.exports = {checkowner}
+};
+module.exports = { checkowner };
