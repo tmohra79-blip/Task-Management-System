@@ -9,9 +9,15 @@
 
 }
 .sidebar {
-    background-color: #1E3A5F;
+  position: fixed;
+  top: 70px;          
+  left: 0;
+  width: 250px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  background-color: #1E3A5F;
+  z-index: 1040;
 }
-
 .avatar{
     width:40px;
     height:40px;
