@@ -1,0 +1,68 @@
+.calendar-container {
+    width: 100%;
+    background-color: rgb(216, 228, 246);
+    margin-bottom: 0px;
+}
+.fc-toolbar-title {
+  margin-top: 10px !important;
+    font-size: 100px;
+    font-weight: bold;
+    color: #1E3A5F;
+}
+
+.fc-prev-button {
+    background-color: #6a82a2 !important;
+    border-color: #1E3A5F !important;
+    margin-top: 10px !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+}
+
+.fc-next-button{
+  margin-top: 10px !important;
+  background-color: #6a82a2 !important;
+    border-color: #1E3A5F !important;
+
+}
+.fc-today-button{
+  margin-top: 10px !important;
+  background-color: #6a82a2 !important;
+    border-color: #1E3A5F !important;
+
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-style: solid;
+  border-radius: 2px;
+    border-color: #0c4a95 !important;
+}
+
+.fc-theme-standard .fc-scrollgrid {
+    border: 1px solid #0c4a95;
+}
+
+.fc-col-header-cell-cushion {
+    color: #1E3A5F;
+    text-decoration: none;
+    font-weight: bold;
+}
+.fc-daygrid-day-number {
+    color: #1E3A5F;
+    font-weight: bold;
+}
+
+.fc .fc-day-today {
+    background-color: #f5acb8 !important;
+}
+
+.fc-event {
+    background-color: #6a82a2 !important;
+    border-color: #1E3A5F !important;
+}
+
+.fc {
+    max-width: 900px;
+    margin: auto;
+}
+

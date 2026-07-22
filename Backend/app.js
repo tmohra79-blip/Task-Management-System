@@ -1,5 +1,6 @@
 const express=require("express")
 const server=express()
+const cors = require('cors');
 
 const mongoose=require("mongoose")
 mongoose.connect("mongodb://127.0.0.1:27017/TaskManager")
@@ -9,6 +10,9 @@ mongoose.connect("mongodb://127.0.0.1:27017/TaskManager")
 const {errhandler}=require("../middlewares/err.handler.middleware")
 
 server.use(express.json())
+server.use(cors({
+    origin: 'http://localhost:4200'
+}));
 
 const taskroute=require("./routes/task.route")
 
