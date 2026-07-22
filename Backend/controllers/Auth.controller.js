@@ -1,4 +1,4 @@
-const User = require("../models/user.model")
+const User = require("../models/user.models")
 const jwt = require("jsonwebtoken")
 const bcrypt = require("bcryptjs")
 const secretkey = process.env.JWT_SECRET || "Jahmz";
