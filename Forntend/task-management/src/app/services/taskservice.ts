@@ -8,10 +8,9 @@ export class Taskservice {
   constructor(private http:HttpClient){}
   private baseurl='http://127.0.0.1:3000'
   private token = localStorage.getItem('token')
-  gettaskname():Observable<Task[]>{
+  gettaskname(userId:string):Observable<Task[]>{
     return this.http.get<Task[]>(`${this.baseurl}/tasks/find`,
       {headers:{authorization:`${this.token}`}}
     )
   }
 }
-

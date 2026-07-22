@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { User } from '../models/user';
-import { Userservice } from '../Services/userservice';
+import { Userservice } from '../services/userservice';
 
 @Component({
   selector: 'app-navbar',
   standalone: false,
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
+  styleUrl: './navbar.scss',
 })
 export class Navbar implements OnInit{
   sidebarOpen = false;
@@ -15,8 +15,12 @@ user !: User
 constructor(private userservice: Userservice, private cdr: ChangeDetectorRef) {}
 
 ngOnInit(): void {
-  const test = "6a5b25a28fa76bf725248952"
-  this.userservice.getuserdata(test).subscribe({
+  const userId = localStorage.getItem('userId');
+  if (!userId) {
+      console.error('No user id found, user is not logged in');
+      return;
+    }
+  this.userservice.getuserdata(userId!).subscribe({
       next: (data: User) => {
         this.user = data;
         this.cdr.detectChanges();

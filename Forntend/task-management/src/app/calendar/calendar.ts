@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { CalendarOptions } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
-import { Taskservice } from '../Services/taskservice';
+import { Taskservice } from '../services/taskservice';
 
 @Component({
   selector: 'app-calendar',
   standalone: false,
   templateUrl: './calendar.html',
-  styleUrl: './calendar.css',
+  styleUrl: './calendar.scss',
   encapsulation: ViewEncapsulation.None
 })
 export class Calendar implements OnInit {
@@ -30,7 +30,13 @@ export class Calendar implements OnInit {
   }
 
   loadTasks(): void {
-    this.taskservice.gettaskname().subscribe({
+    const userId = localStorage.getItem('userId');
+
+    if (!userId) {
+      console.error('No user id found, user is not logged in');
+      return;
+    }
+    this.taskservice.gettaskname(userId).subscribe({
       next: (tasks) => {
         const events = tasks.map(task => ({
           title: task.title,

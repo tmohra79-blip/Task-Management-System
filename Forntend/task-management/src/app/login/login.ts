@@ -38,15 +38,16 @@ export class Login {
           'token',
           res.token
         )
-         console.log("Token in storage:", localStorage.getItem('token'));
+        localStorage.setItem('userId', res.userId)
+        console.log("Token in storage:", localStorage.getItem('token'));
         // this.router.navigate(['/dashboard'])
-        
+
       },
-       error:(err)=>{
+      error:(err)=>{
     console.log(err.error.msg)
-    
+
   }
-      
+
     })
     console.log(this.loginForm.valid)
   }
