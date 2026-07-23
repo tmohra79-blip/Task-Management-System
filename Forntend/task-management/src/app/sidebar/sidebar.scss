@@ -13,8 +13,7 @@
   top: 70px;
   left: 0;
   width: 250px;
-  height: calc(100vh - 70px);
-  overflow-y: auto;
+  min-height: calc(100vh - 70px);
   background-color: #1E3A5F;
   z-index: 1040;
 }

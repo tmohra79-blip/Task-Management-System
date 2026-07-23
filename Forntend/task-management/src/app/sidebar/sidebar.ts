@@ -1,6 +1,9 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { User } from '../models/user';
 import { Userservice } from '../services/userservice';
+import { AuthService } from '../services/auth';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-sidebar',
@@ -11,7 +14,8 @@ import { Userservice } from '../services/userservice';
 export class Sidebar implements OnInit {
   user !: User;
 
-  constructor(private userservice: Userservice, private cdr: ChangeDetectorRef) {}
+
+  constructor(private userservice: Userservice, private authService: AuthService,private router: Router,private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     const userId = localStorage.getItem('userId');
@@ -39,4 +43,9 @@ export class Sidebar implements OnInit {
       .join('')
       .toUpperCase();
   }
+
+  logout() {
+  this.authService.logout();
+  this.router.navigate(['/']);
+}
 }
