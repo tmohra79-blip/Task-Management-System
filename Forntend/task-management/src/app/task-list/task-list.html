@@ -1,0 +1,101 @@
+<div class="list-container">
+  
+  <header class="top-nav">
+    <div class="brand">
+      <div class="logo-icon"></div>
+      <span class="logo-text">TaskFlow</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-item">Dashboard</span>
+      <span class="nav-item active">Tasks</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-new-sm" (click)="navigateToNewTask()">+ New task</button>
+      <div class="user-avatar">H</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="content-header">
+      <div>
+        <h1>All tasks</h1>
+        <p class="subtitle">{{ filteredTasks.length }} total · {{ filteredTasks.length }} shown</p>
+      </div>
+      <button class="btn-primary" (click)="navigateToNewTask()">+ New task</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          placeholder="Search by title, description or tag..." 
+          [(ngModel)]="searchQuery" 
+          (input)="applyFilters()" />
+      </div>
+
+      <div class="dropdowns">
+        <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+          <option value="ALL">All statuses</option>
+          <option value="To Do">To Do</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Done">Done</option>
+        </select>
+
+        <select [(ngModel)]="selectedPriority" (change)="applyFilters()">
+          <option value="ALL">All priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <span class="col-main">TASK</span>
+        <span class="col-meta">DUE</span>
+        <span class="col-meta">PRIORITY</span>
+        <span class="col-meta">STATUS</span>
+      </div>
+
+      <div class="table-body">
+        <div *ngIf="isLoading" class="state-message">Loading tasks...</div>
+        
+        <div *ngIf="!isLoading && filteredTasks.length === 0" class="state-message">
+          No tasks found.
+        </div>
+
+        <div 
+          *ngFor="let task of filteredTasks" 
+          class="table-row" 
+          (click)="editTask(task._id)">
+          
+          <div class="col-main">
+            <input type="checkbox" (click)="$event.stopPropagation()" />
+            <div class="task-details">
+              <span class="task-title">{{ task.title }}</span>
+              <span class="task-desc">{{ task.description }}</span>
+            </div>
+          </div>
+
+          <div class="col-meta date-text">
+            {{ task.deadline ? (task.deadline | date:'MMM d, yyyy') : '-' }}
+          </div>
+
+          <div class="col-meta">
+            <span class="badge priority-badge" [class]="'p-' + (task.priority | lowercase)">
+              {{ task.priority || 'Medium' }}
+            </span>
+          </div>
+
+          <div class="col-meta">
+            <span class="badge status-badge" [class]="'s-' + (task.status | lowercase | uppercase)">
+              {{ task.status || 'To Do' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
