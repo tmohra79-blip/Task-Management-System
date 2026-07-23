@@ -13,4 +13,7 @@ export class Taskservice {
       {headers:{authorization:`${this.token}`}}
     )
   }
+  createtask(task:Task):Observable<Task>{
+    return this.http.post<Task>(`${this.baseurl}/tasks/addtask`,task,{headers:{authorization:`${this.token}`}}) 
+ }
 }

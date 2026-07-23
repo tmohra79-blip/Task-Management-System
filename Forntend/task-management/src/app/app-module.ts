@@ -16,18 +16,10 @@ import { Sidebar } from './sidebar/sidebar';
 import { Navbar } from './navbar/navbar';
 
 import { FullCalendarModule } from '@fullcalendar/angular';
-
+import { Addtask } from './addtask/addtask';
 
 @NgModule({
-  declarations: [
-    App,
-    Login,
-    Register,
-    DashboardHeader,
-    Calendar,
-    Sidebar,
-    Navbar
-  ],
+  declarations: [App, Login, Register, DashboardHeader, Calendar, Sidebar, Navbar, Addtask],
 
   imports: [
     BrowserModule,
@@ -35,15 +27,11 @@ import { FullCalendarModule } from '@fullcalendar/angular';
     RouterModule,
     ReactiveFormsModule,
     HttpClientModule,
-    FullCalendarModule
+    FullCalendarModule,
   ],
 
-  providers: [
-    provideBrowserGlobalErrorListeners()
-  ],
+  providers: [provideBrowserGlobalErrorListeners()],
 
-  bootstrap: [
-    App
-  ]
+  bootstrap: [App],
 })
 export class AppModule {}
