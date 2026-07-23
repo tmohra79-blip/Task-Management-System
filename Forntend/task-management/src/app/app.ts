@@ -9,8 +9,8 @@ import { Component, signal } from '@angular/core';
 export class App {
   protected readonly title = signal('task-management');
   isLoggedIn(): boolean {
-     const token = localStorage.getItem('token');
-    console.log("TOKEN:", token);
+    const token = localStorage.getItem('token');
+    // console.log("TOKEN:", token);
 
     return !!localStorage.getItem('token');
   }
