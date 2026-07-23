@@ -45,7 +45,7 @@ export class Login {
           console.log('SUCCESS', res);
 
           localStorage.setItem('token', res.token);
-          localStorage.setItem('userId',res.userId)
+           localStorage.setItem('userId', res.userId);
 
           console.log(
             'Token in storage:',
@@ -100,7 +100,7 @@ export class Login {
       });
 
 
-
+    
     console.log(this.loginForm.valid)
   }
 
@@ -117,4 +117,4 @@ export class Login {
 
     nameControl?.updateValueAndValidity();
   }
-}
+} 

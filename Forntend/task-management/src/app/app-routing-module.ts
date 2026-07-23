@@ -29,12 +29,18 @@ const routes: Routes = [
    },
    {
     path:'calendar',
-    component:Calendar
+    component:Calendar,
+     canActivate:[authGuard]
   },
   {
     path:'addtask',
-    component:Addtask
-  }
+    component:Addtask,
+     canActivate:[authGuard]
+  },
+  {
+  path: '**',
+  redirectTo: 'login'
+}
   
 ];
 

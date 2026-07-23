@@ -1,12 +1,12 @@
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = () => {
 
   const router = inject(Router);
 
   const token = localStorage.getItem('token');
-  console.log("TOKEN:", token);
 
   if (token) {
     return true;
