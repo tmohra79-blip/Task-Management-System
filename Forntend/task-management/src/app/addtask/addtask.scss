@@ -1,0 +1,79 @@
+.addtask-container{
+    min-height:100vh;
+    background:#dfe8f6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.addtask-card{
+    width:420px;
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.addtask-card h2{
+    text-align:center;
+    color:#163d73;
+    margin-bottom:8px;
+}
+
+.addtask-card p{
+    text-align:center;
+    color:#6d7f99;
+    margin-bottom:25px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-top:12px;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#163d73;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:2px solid #274c77;
+    border-radius:8px;
+    background:#dfe8f6;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+button{
+    margin-top:25px;
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    background:#6e88ad;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#54749d;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}

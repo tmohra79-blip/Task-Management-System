@@ -1,0 +1,61 @@
+<div class="addtask-container">
+  <div class="addtask-card">
+
+<h2>New Task</h2>
+<p>Add a new task to your list</p>
+
+<form [formGroup]="newtaskform" (ngSubmit)="addtask()">
+    <label >Title</label>
+    <input type="text" formControlName="title">
+    <div class="error" *ngIf="newtaskform.get('title')?.touched && newtaskform.get('title')?.hasError('required')">
+    Title is required
+    </div>
+     
+
+    <label >Description</label>
+    <!-- <input type="text" formControlName="description"> -->
+    <textarea formControlName="description"></textarea>
+
+    <label>Priority</label>
+    <select formControlName="priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select>
+    <div class="error" *ngIf="newtaskform.get('priority')?.touched && newtaskform.get('priority')?.hasError('required')">
+    Priority is required
+    </div>
+
+    <label>Deadline</label>
+    <input type="date" formControlName="deadline">
+    <div class="error" *ngIf="newtaskform.get('deadline')?.touched && newtaskform.get('deadline')?.hasError('required')">
+    Deadline is required
+    </div>
+
+   <label>Status</label>
+    <select formControlName="status">
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Done">Done</option>
+    </select>
+    <div class="error" *ngIf="newtaskform.get('status')?.touched && newtaskform.get('status')?.hasError('required')">
+    Status is required
+    </div>
+
+    <label>Category</label>
+    <select  formControlName="category">
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="College">College</option>
+        <option value="Shopping">Shopping</option>
+        <option value="others">Others</option>
+    </select>
+    <div class="error" *ngIf="newtaskform.get('category')?.touched && newtaskform.get('category')?.hasError('required')">
+    Category is required
+    </div>
+
+    <button type="submit" [disabled]="newtaskform.invalid">create task</button>
+</form>
+  </div>
+</div>
