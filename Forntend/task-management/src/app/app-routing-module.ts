@@ -6,6 +6,7 @@ import { DashboardHeader } from './dashboard-header/dashboard-header';
 import { authGuard } from './auth-guard';
 import { Calendar } from './calendar/calendar';
 import { Addtask } from './addtask/addtask';
+import { TaskList } from './task-list/task-list';
 const routes: Routes = [
 
     {
@@ -36,6 +37,16 @@ const routes: Routes = [
     path:'addtask',
     component:Addtask,
      canActivate:[authGuard]
+  },
+  {
+    path:'addtask/:id',
+    component:Addtask,
+     canActivate:[authGuard]
+  },
+  {
+    path:'tasks',
+    component:TaskList,
+    canActivate: [authGuard]
   },
   {
   path: '**',

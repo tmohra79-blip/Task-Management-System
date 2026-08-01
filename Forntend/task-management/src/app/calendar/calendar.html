@@ -1,3 +1,118 @@
 <div class="calendar-container ">
 <full-calendar [options]="calendarOptions"></full-calendar>
 </div>
+<div
+  class="modal fade"
+  id="taskModal"
+  tabindex="-1"
+  aria-hidden="true">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-primary">
+          {{ selectedTask?.title }}
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+      </div>
+
+     <div class="modal-body">
+
+  <div class="mb-3">
+    <h6 class="fw-bold">
+      <i class="bi bi-card-text"></i>
+      Description
+    </h6>
+
+    <p class="text-muted">
+      {{ selectedTask?.description }}
+    </p>
+  </div>
+
+  <div class="mb-3">
+    <h6 class="fw-bold">
+      <i class="bi bi-folder"></i>
+      Category
+    </h6>
+
+    <span class="badge bg-primary">
+      {{ selectedTask?.category }}
+    </span>
+  </div>
+
+  <div class="mb-3">
+    <h6 class="fw-bold">
+      <i class="bi bi-flag-fill"></i>
+      Priority
+    </h6>
+
+    <span
+      class="badge"
+      [ngClass]="{
+        'bg-danger': selectedTask?.priority === 'High',
+        'bg-warning text-dark': selectedTask?.priority === 'Medium',
+        'bg-success': selectedTask?.priority === 'Low'
+      }">
+
+      {{ selectedTask?.priority }}
+
+    </span>
+  </div>
+
+  <div class="mb-3">
+    <h6 class="fw-bold">
+      <i class="bi bi-check-circle"></i>
+      Status
+    </h6>
+
+    <span
+      class="badge"
+      [ngClass]="{
+        'bg-success': selectedTask?.status === 'done',
+        'bg-warning text-dark': selectedTask?.status === 'in progress',
+        'bg-secondary': selectedTask?.status === 'to do'
+      }">
+
+      {{ selectedTask?.status }}
+
+    </span>
+  </div>
+
+  <div>
+    <h6 class="fw-bold">
+      <i class="bi bi-calendar-event"></i>
+      Deadline
+    </h6>
+
+    {{ selectedTask?.deadline | date:'fullDate' }}
+
+  </div>
+
+</div>
+
+      <div class="modal-footer">
+
+        <button
+          class="btn btn-outline-secondary"
+          data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button
+        class="btn btn-success"
+        data-bs-dismiss="modal"
+        (click)="editTask(selectedTask._id)">
+        Edit
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>

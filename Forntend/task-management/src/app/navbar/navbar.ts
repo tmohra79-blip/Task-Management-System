@@ -8,19 +8,26 @@ import { Userservice } from '../services/userservice';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar implements OnInit{
+export class Navbar implements OnInit {
+
   sidebarOpen = false;
+  user!: User;
 
-user !: User
-constructor(private userservice: Userservice, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private userservice: Userservice,
+    private cdr: ChangeDetectorRef
+  ) {}
 
-ngOnInit(): void {
-  const userId = localStorage.getItem('userId');
-  if (!userId) {
+  ngOnInit(): void {
+
+    const userId = localStorage.getItem('userId');
+
+    if (!userId) {
       console.error('No user id found, user is not logged in');
       return;
     }
-  this.userservice.getuserdata(userId!).subscribe({
+
+    this.userservice.getuserdata(userId).subscribe({
       next: (data: User) => {
         this.user = data;
         this.cdr.detectChanges();
@@ -29,9 +36,10 @@ ngOnInit(): void {
         console.error(err);
       }
     });
-}
 
-get initials(): string {
+  }
+
+  get initials(): string {
     if (!this.user?.name) return '';
 
     return this.user.name
@@ -40,7 +48,9 @@ get initials(): string {
       .join('')
       .toUpperCase();
   }
-  toggleSidebar() {
+
+  toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
+
 }

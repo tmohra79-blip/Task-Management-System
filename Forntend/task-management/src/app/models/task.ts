@@ -3,8 +3,9 @@ export interface Task {
   category:string,
   title:string,
   description:string,
-  status:Enumerator,
-  deadline:string,
+  priority: string;
+  status:string,
+  deadline:Date,
   userid:string,
   createdAt:string
 }

@@ -1,8 +1,11 @@
 <div class="addtask-container">
   <div class="addtask-card">
 
-<h2>New Task</h2>
-<p>Add a new task to your list</p>
+<h2>{{taskId ? 'Edit Task' : 'New Task' }}</h2>
+
+<p>{{taskId
+ ? 'Update your task details'
+ : 'Add a new task to your list'}}</p>
 
 <form [formGroup]="newtaskform" (ngSubmit)="addtask()">
     <label >Title</label>
@@ -34,9 +37,9 @@
 
    <label>Status</label>
     <select formControlName="status">
-        <option value="To Do">To Do</option>
-        <option value="In Progress">In Progress</option>
-        <option value="Done">Done</option>
+        <option value="to do">To Do</option>
+        <option value="in progress">In progress</option>
+        <option value="done">Done</option>
     </select>
     <div class="error" *ngIf="newtaskform.get('status')?.touched && newtaskform.get('status')?.hasError('required')">
     Status is required
@@ -55,7 +58,8 @@
     Category is required
     </div>
 
-    <button type="submit" [disabled]="newtaskform.invalid">create task</button>
+    <button type="submit" [disabled]="newtaskform.invalid">
+        {{taskId ? 'Update Task' :'Create Task'}}</button>
 </form>
   </div>
 </div>

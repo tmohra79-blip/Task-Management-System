@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Taskservice } from '../services/taskservice';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-task-list',
@@ -51,19 +52,70 @@ export class TaskList implements OnInit {
         task.description?.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
         task.category?.toLowerCase().includes(this.searchQuery.toLowerCase());
 
-      const matchesStatus = this.selectedStatus === 'ALL' || task.status === this.selectedStatus;
+      const matchesStatus = this.selectedStatus === 'ALL' ||
+       task.status?.toLowerCase() === this.selectedStatus.toLocaleLowerCase();
 
-      const matchesPriority = this.selectedPriority === 'ALL' || task.priority === this.selectedPriority;
+      const matchesPriority = this.selectedPriority === 'ALL' || 
+      task.priority?.toLowerCase() === this.selectedPriority.toLocaleLowerCase();
 
       return matchesSearch && matchesStatus && matchesPriority;
     });
   }
 
   navigateToNewTask(): void {
-    this.router.navigate(['/add-task']);
+    this.router.navigate(['/addtask']);
   }
 
   editTask(id: string): void {
-    this.router.navigate(['/add-task', id]);
+    this.router.navigate(['/addtask', id]);
   }
+  deleteTask(id: string): void {
+
+  Swal.fire({
+    title: 'Delete Task?',
+    text: 'Are you sure you want to delete this task?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, delete it!',
+    cancelButtonText: 'Cancel',
+    confirmButtonColor: '#d33'
+  }).then((result) => {
+
+    if (result.isConfirmed) {
+
+      this.taskService.deleteTask(id).subscribe({
+
+        next: () => {
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Deleted!',
+            text: 'Task deleted successfully.',
+            timer: 1500,
+            showConfirmButton: false
+          });
+
+          this.tasks = this.tasks.filter(task => task._id !== id);
+          this.applyFilters();
+        },
+
+        error: (err) => {
+
+          console.error(err);
+
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Failed to delete task.'
+          });
+
+        }
+
+      });
+
+    }
+
+  });
+
+}
 }

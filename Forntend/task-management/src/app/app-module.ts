@@ -19,6 +19,7 @@ import { Navbar } from './navbar/navbar';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { Addtask } from './addtask/addtask';
 import { TaskList } from './task-list/task-list';
+import { BaseChartDirective } from 'ng2-charts';
 
 @NgModule({
   declarations: [App, Login, Register, DashboardHeader, Calendar, Sidebar, Navbar, Addtask,TaskList],
@@ -32,6 +33,7 @@ import { TaskList } from './task-list/task-list';
     ReactiveFormsModule,
     HttpClientModule,
     FullCalendarModule,
+    BaseChartDirective,
   ],
 
   providers: [provideBrowserGlobalErrorListeners()],

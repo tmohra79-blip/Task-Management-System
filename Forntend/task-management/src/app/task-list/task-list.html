@@ -1,6 +1,6 @@
 <div class="list-container">
   
-  <header class="top-nav">
+  <!-- <header class="top-nav">
     <div class="brand">
       <div class="logo-icon"></div>
       <span class="logo-text">TaskFlow</span>
@@ -13,7 +13,7 @@
       <button class="btn-new-sm" (click)="navigateToNewTask()">+ New task</button>
       <div class="user-avatar">H</div>
     </div>
-  </header>
+  </header> -->
 
   <main class="content">
     <div class="content-header">
@@ -37,9 +37,9 @@
       <div class="dropdowns">
         <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
           <option value="ALL">All statuses</option>
-          <option value="To Do">To Do</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Done">Done</option>
+          <option value="to do">To Do</option>
+          <option value="in progress">In Progress</option>
+          <option value="done">Done</option>
         </select>
 
         <select [(ngModel)]="selectedPriority" (change)="applyFilters()">
@@ -53,11 +53,12 @@
 
     <div class="table-card">
       <div class="table-header">
-        <span class="col-main">TASK</span>
-        <span class="col-meta">DUE</span>
-        <span class="col-meta">PRIORITY</span>
-        <span class="col-meta">STATUS</span>
-      </div>
+  <span class="col-main">TASK</span>
+  <span class="col-meta">DUE</span>
+  <span class="col-meta">PRIORITY</span>
+  <span class="col-meta">STATUS</span>
+  <span class="col-meta">ACTIONS</span>
+</div>
 
       <div class="table-body">
         <div *ngIf="isLoading" class="state-message">Loading tasks...</div>
@@ -94,6 +95,27 @@
               {{ task.status || 'To Do' }}
             </span>
           </div>
+          <div class="col-meta actions">
+
+  <button
+class="btn btn-sm btn-outline-primary me-2"
+(click)="$event.stopPropagation(); editTask(task._id)"
+title="Edit Task">
+
+<i class="bi bi-pencil-square"></i>
+
+</button>
+
+  <button
+class="btn btn-sm btn-outline-danger"
+(click)="$event.stopPropagation(); deleteTask(task._id)"
+title="Delete Task">
+
+<i class="bi bi-trash"></i>
+
+</button>
+
+</div>
         </div>
       </div>
     </div>

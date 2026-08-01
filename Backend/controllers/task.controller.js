@@ -3,9 +3,9 @@ const Task=require("../models/task.model")
 const createtask = async (req,res,next)=>{
     try{
         if (req.body.status) req.body.status = req.body.status.toLowerCase()
-        const {category,title,description,status,deadline,attachement}=req.body
+        const {category,title,description,priority,status,deadline,attachement}=req.body
         const userid = req.user.id
-        const newtask = new Task({category,title,description,status,deadline,attachement,userid})
+        const newtask = new Task({category,title,description, priority,status,deadline,attachement,userid})
         await newtask.save()
         res.status(201).json({msg:"Task created successfully!",newtask})
     }
@@ -44,9 +44,9 @@ const updatetask = async (req,res,next)=>{
     try{
         if (req.body.status) req.body.status = req.body.status.toLowerCase()
         const taskid=req.params.id
-        const {category,title,description,status,deadline,attachement,userid}=req.body
+        const {category,title,description,priority,status,deadline,attachement,userid}=req.body
         const updated = await Task.findByIdAndUpdate(taskid,
-            {category,title,description,status,deadline,attachement,userid},
+            {category,title,description,priority,status,deadline,attachement,userid},
             {new:true}
         )
         if (!updated) return res.status(404).json({ msg: "Task not found or unauthorized"})

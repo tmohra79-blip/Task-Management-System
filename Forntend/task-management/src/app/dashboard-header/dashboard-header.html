@@ -1,13 +1,186 @@
 <div class="dashboard-header">
-  
+
   <div>
-    <h3>Hello, {{ userName }}! 👋</h3>
+    <h3>Hello, {{ userName }} 👋</h3>
+    <p>{{ loginDate | date:'fullDate' }}</p>
   </div>
-  
-  <div>
-    <p>
-      Logged in at: <strong>{{ loginDate | date:'medium' }}</strong>
-    </p>
+
+</div>
+
+
+
+<div class="quick-actions">
+
+  <button
+    class="btn btn-success"
+    routerLink="/addtask">
+
+    <i class="bi bi-plus-circle me-2"></i>
+    Add Task
+
+  </button>
+
+  <button
+    class="btn btn-primary"
+    routerLink="/calendar">
+
+    <i class="bi bi-calendar-event me-2"></i>
+    Calendar
+
+  </button>
+
+  <button
+    class="btn btn-outline-dark"
+    routerLink="/tasks">
+
+    <i class="bi bi-list-task me-2"></i>
+    All Tasks
+
+  </button>
+
+</div>
+
+<div class="stats-container">
+
+  <div class="stat-card total">
+    <h5>Total Tasks</h5>
+    <h2>{{ totalTasks }}</h2>
+     
   </div>
+
+  <div class="stat-card done">
+    <h5>Done</h5>
+    <h2>{{ doneTasks }}</h2>
+  </div>
+
+  <div class="stat-card inprogress-card">
+    <h5>In Progress</h5>
+    <h2>{{ inProgressTasks }}</h2>
+  </div>
+
+  <div class="stat-card todo">
+    <h5>To Do</h5>
+    <h2>{{ todoTasks }}</h2>
+  </div>
+
+</div>
+<div class="chart-card">
+
+  <h4>Tasks Overview</h4>
+
+  <canvas id="tasksChart"></canvas>
+
+</div>
+
+
+<div class="progress-card">
+
+  <div class="d-flex justify-content-between">
+
+    <h5>Task Completion</h5>
+
+    <strong>{{ completionPercentage }}%</strong>
+
+  </div>
+
+  <div class="progress mt-3">
+
+    <div
+      class="progress-bar bg-success"
+      [style.width.%]="completionPercentage">
+    </div>
+
+  </div>
+
+  <small class="text-muted">
+    {{ doneTasks }} of {{ totalTasks }} tasks completed
+  </small>
+
+</div>
+
+
+<div class="recent-tasks">
+
+  <div class="recent-header">
+
+    <h4>Recent Tasks</h4>
+
+    <button
+      class="btn btn-primary"
+      routerLink="/tasks">
+
+      View All
+
+    </button>
+
+  </div>
+
+  <table class="table">
+
+    <thead>
+
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Deadline</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let task of recentTasks">
+
+        <td>
+
+  <a
+    class="task-link"
+    (click)="editTask(task._id)">
+    <i class="bi bi-check2-square me-2"></i>
+
+    {{ task.title }}
+
+  </a>
+
+</td>
+
+       <td>
+  <span
+    class="badge"
+    [ngClass]="{
+      'bg-success': task.status === 'done',
+      'bg-warning text-dark': task.status === 'in progress',
+      'bg-secondary': task.status === 'to do'
+    }">
+
+    {{ task.status }}
+
+  </span>
+</td>
+
+<td>
+  <span
+    class="badge"
+    [ngClass]="{
+      'bg-danger': task.priority === 'High',
+      'bg-warning text-dark': task.priority === 'Medium',
+      'bg-success': task.priority === 'Low'
+    }">
+
+    {{ task.priority }}
+
+  </span>
+</td>
+
+       <td>
+  <i class="bi bi-calendar-event me-1"></i>
+  {{ task.deadline | date:'dd MMM yyyy' }}
+</td>
+      </tr>
+
+    </tbody>
+
+  </table>
 
 </div>
