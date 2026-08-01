@@ -24,6 +24,8 @@ export class DashboardHeader implements OnInit {
   inProgressTasks = 0;
   todoTasks = 0;
   completionPercentage = 0;
+  inProgressPercentage = 0;
+  todoPercentage = 0;
   
   constructor(private taskservice: Taskservice, private cdr: ChangeDetectorRef,private router: Router) {}
 
@@ -86,18 +88,22 @@ loadTasks() {
   this.totalTasks > 0
     ? Math.round((this.doneTasks / this.totalTasks) * 100)
     : 0;
+    this.inProgressPercentage =
+  this.totalTasks > 0
+    ? Math.round((this.inProgressTasks / this.totalTasks) * 100)
+    : 0;
+
+this.todoPercentage =
+  this.totalTasks > 0
+    ? Math.round((this.todoTasks / this.totalTasks) * 100)
+    : 0;
   this.createChart();
   
 this.cdr.detectChanges();
 setTimeout(() => {
   this.createChart();
 });
-  // console.log({
-  //   total: this.totalTasks,
-  //   done: this.doneTasks,
-  //   progress: this.inProgressTasks,
-  //   todo: this.todoTasks
-  // });
+  
   
 
 },
@@ -118,10 +124,11 @@ if (!canvas) {
 if (this.chart) {
   this.chart.destroy();
 }
+const completionPercentage = this.completionPercentage;
 
 this.chart = new Chart(canvas, {
 
-    type: "pie",
+    type: "doughnut",
 
     data: {
 
@@ -152,10 +159,36 @@ this.chart = new Chart(canvas, {
       ]
 
     },
+    plugins: [
+  {
+    id: 'centerText',
+    beforeDraw(chart) {
+      const { width, height, ctx } = chart;
+
+      ctx.save();
+      ctx.font = 'bold 24px Arial';
+      ctx.fillStyle = '#1E3A5F';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+    const centerX = chart.getDatasetMeta(0).data[0].x;
+const centerY = chart.getDatasetMeta(0).data[0].y;
+
+ctx.fillText(
+  completionPercentage + '%',
+  centerX,
+  centerY
+);
+      ctx.restore();
+    }
+  }
+],
 
     options: {
 
       responsive: true,
+
+       cutout: '70%',
 
       plugins: {
 

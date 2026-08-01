@@ -1,186 +1,131 @@
+<div class="dashboard-page">
 <div class="dashboard-header">
-
   <div>
     <h3>Hello, {{ userName }} 👋</h3>
     <p>{{ loginDate | date:'fullDate' }}</p>
   </div>
-
 </div>
-
-
 
 <div class="quick-actions">
-
-  <button
-    class="btn btn-success"
-    routerLink="/addtask">
-
-    <i class="bi bi-plus-circle me-2"></i>
-    Add Task
-
+  <button class="btn btn-success" routerLink="/addtask">
+    <i class="bi bi-plus-circle me-2"></i> Add Task
   </button>
-
-  <button
-    class="btn btn-primary"
-    routerLink="/calendar">
-
-    <i class="bi bi-calendar-event me-2"></i>
-    Calendar
-
+  <button class="btn btn-primary" routerLink="/calendar">
+    <i class="bi bi-calendar-event me-2"></i> Calendar
   </button>
-
-  <button
-    class="btn btn-outline-dark"
-    routerLink="/tasks">
-
-    <i class="bi bi-list-task me-2"></i>
-    All Tasks
-
+  <button class="btn btn-outline-dark" routerLink="/tasks">
+    <i class="bi bi-list-task me-2"></i> All Tasks
   </button>
-
 </div>
+
 
 <div class="stats-container">
-
-  <div class="stat-card total">
-    <h5>Total Tasks</h5>
-    <h2>{{ totalTasks }}</h2>
-     
+  <div class="stat-card">
+    <h5 class="text-uppercase">Total Tasks</h5>
+    <h2 style="color: #1E3A5F">{{ totalTasks }}</h2>
   </div>
-
-  <div class="stat-card done">
-    <h5>Done</h5>
-    <h2>{{ doneTasks }}</h2>
+  <div class="stat-card">
+    <h5 class="text-uppercase">In Progress</h5>
+    <h2 style="color: #ffc107">{{ inProgressTasks }}</h2>
   </div>
-
-  <div class="stat-card inprogress-card">
-    <h5>In Progress</h5>
-    <h2>{{ inProgressTasks }}</h2>
+  <div class="stat-card">
+    <h5 class="text-uppercase">Completed</h5>
+    <h2 style="color: #198754">{{ doneTasks }}</h2>
   </div>
-
-  <div class="stat-card todo">
-    <h5>To Do</h5>
-    <h2>{{ todoTasks }}</h2>
+  <div class="stat-card">
+    <h5 class="text-uppercase">Pending</h5>
+    <h2 style="color: #6c757d">{{ todoTasks }}</h2>
   </div>
-
-</div>
-<div class="chart-card">
-
-  <h4>Tasks Overview</h4>
-
-  <canvas id="tasksChart"></canvas>
-
 </div>
 
-
-<div class="progress-card">
-
-  <div class="d-flex justify-content-between">
-
-    <h5>Task Completion</h5>
-
-    <strong>{{ completionPercentage }}%</strong>
-
+<!-- Middle Section (Chart + Status Breakdown) -->
+<div class="middle-section">
+  
+  <div class="chart-card">
+    <h4>Total Progress</h4>
+    <canvas id="tasksChart"></canvas>
+    <p class="text-center mt-3 text-muted">
+      <small>{{ doneTasks }} of {{ totalTasks }} tasks completed</small>
+    </p>
   </div>
 
-  <div class="progress mt-3">
-
-    <div
-      class="progress-bar bg-success"
-      [style.width.%]="completionPercentage">
+  <div class="progress-card">
+    <h5 class="mb-4 text-uppercase">Status Breakdown</h5>
+    
+    <div class="mb-4">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>Completed</strong>
+        <span>{{ completionPercentage }}%</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar bg-success" [style.width.%]="completionPercentage"></div>
+      </div>
     </div>
 
+    <div class="mb-4">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>In Progress</strong>
+        <span>{{ inProgressPercentage }}%</span> 
+      </div>
+      <div class="progress">
+        
+        <div class="progress-bar bg-warning" style="width: 50%"></div>
+      </div>
+    </div>
+
+   <div class="mb-2">
+  <div class="d-flex justify-content-between mb-2">
+    <strong>Pending</strong>
+    <span>{{ todoPercentage }}%</span>
   </div>
 
-  <small class="text-muted">
-    {{ doneTasks }} of {{ totalTasks }} tasks completed
-  </small>
+  <div class="progress">
+    <div
+      class="progress-bar bg-secondary"
+      [style.width.%]="todoPercentage">
+    </div>
+  </div>
+</div>
+  </div>
 
 </div>
 
 
 <div class="recent-tasks">
-
   <div class="recent-header">
-
     <h4>Recent Tasks</h4>
-
-    <button
-      class="btn btn-primary"
-      routerLink="/tasks">
-
-      View All
-
-    </button>
-
+    <button class="btn btn-primary" routerLink="/tasks">View All</button>
   </div>
 
-  <table class="table">
+  <div class="task-list">
+    <div class="task-item" *ngFor="let task of recentTasks">
+      
+      <div class="task-info">
+        <span class="badge"
+              [ngClass]="{
+                'badge-high': task.priority === 'High',
+                'badge-medium': task.priority === 'Medium',
+                'badge-low': task.priority === 'Low'
+              }">
+          {{ task.priority | uppercase }}
+        </span>
+        <a class="task-link" (click)="editTask(task._id)">
+          {{ task.title }}
+        </a>
+      </div>
 
-    <thead>
+      <div class="task-status">
+        <span class="badge rounded-pill"
+              [ngClass]="{
+                'bg-success': task.status === 'done',
+                'bg-warning text-dark': task.status === 'in progress',
+                'bg-secondary': task.status === 'to do'
+              }">
+          {{ task.status }}
+        </span>
+      </div>
 
-      <tr>
-        <th>Title</th>
-        <th>Status</th>
-        <th>Priority</th>
-        <th>Deadline</th>
-      </tr>
-
-    </thead>
-
-    <tbody>
-
-      <tr *ngFor="let task of recentTasks">
-
-        <td>
-
-  <a
-    class="task-link"
-    (click)="editTask(task._id)">
-    <i class="bi bi-check2-square me-2"></i>
-
-    {{ task.title }}
-
-  </a>
-
-</td>
-
-       <td>
-  <span
-    class="badge"
-    [ngClass]="{
-      'bg-success': task.status === 'done',
-      'bg-warning text-dark': task.status === 'in progress',
-      'bg-secondary': task.status === 'to do'
-    }">
-
-    {{ task.status }}
-
-  </span>
-</td>
-
-<td>
-  <span
-    class="badge"
-    [ngClass]="{
-      'bg-danger': task.priority === 'High',
-      'bg-warning text-dark': task.priority === 'Medium',
-      'bg-success': task.priority === 'Low'
-    }">
-
-    {{ task.priority }}
-
-  </span>
-</td>
-
-       <td>
-  <i class="bi bi-calendar-event me-1"></i>
-  {{ task.deadline | date:'dd MMM yyyy' }}
-</td>
-      </tr>
-
-    </tbody>
-
-  </table>
-
+    </div>
+  </div>
+</div>
 </div>
